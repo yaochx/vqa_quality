@@ -21,9 +21,9 @@
 
 ### 软件要求
 - **操作系统**: Linux (Ubuntu 20.04+ 推荐)
-- **Docker**: 20.10+
+- **Docker**: 20.10+ (推荐使用 Docker 官方仓库安装，详见 `docs/DOCKER_INSTALL.md`)
 - **NVIDIA Container Toolkit**: 已正确配置
-- **NVIDIA Driver**: 支持 CUDA 11.8+
+- **NVIDIA Driver**: 支持 CUDA 11.8+ (驱动版本 >= 450.80.02)
 - **Python**: 3.8+ (容器内)
 
 ## 项目结构
