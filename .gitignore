@@ -1,0 +1,52 @@
+# 模型文件（通常很大，不应提交到 git）
+models/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# 训练数据（可能包含敏感信息）
+data/
+*.jpg
+*.jpeg
+*.png
+*.json
+!templates/*.json
+
+# 工作目录（包含 LLaMA-Factory 等）
+workdir/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+
+# Docker 相关
+.dockerignore
+
+# 其他
+*.bak
+*.backup
