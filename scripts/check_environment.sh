@@ -55,14 +55,28 @@ else
     ERRORS=$((ERRORS + 1))
 fi
 
-# 4. 检查 NVIDIA Container Toolkit
+# 4. 检查 NVIDIA 驱动版本
 echo ""
-echo "[4/6] 检查 NVIDIA Container Toolkit..."
-if docker run --rm --gpus all nvidia/cuda:11.8.0-base-ubuntu22.04 nvidia-smi &> /dev/null; then
-    echo "✓ NVIDIA Container Toolkit 配置正确"
+echo "[4/6] 检查 NVIDIA 驱动版本..."
+if command -v nvidia-smi &> /dev/null; then
+    DRIVER_VERSION=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1)
+    if [ -n "$DRIVER_VERSION" ]; then
+        echo "✓ NVIDIA 驱动版本: $DRIVER_VERSION"
+        # 检查驱动版本是否 >= 525.60.13 (支持 CUDA 12.0+)
+        DRIVER_MAJOR=$(echo "$DRIVER_VERSION" | cut -d'.' -f1)
+        DRIVER_MINOR=$(echo "$DRIVER_VERSION" | cut -d'.' -f2)
+        # 版本比较：主版本 > 525，或主版本 = 525 且次版本 >= 60
+        if [ "$DRIVER_MAJOR" -gt 525 ] || ([ "$DRIVER_MAJOR" -eq 525 ] && [ "$DRIVER_MINOR" -ge 60 ]); then
+            echo "✓ 驱动版本满足要求（>= 525.60，支持 CUDA 12.0+）"
+        else
+            echo "⚠ 警告: 驱动版本可能较旧，建议升级到 525.60.13 或更高版本以支持 CUDA 12.0+"
+        fi
+    else
+        echo "✗ 无法获取驱动版本"
+        ERRORS=$((ERRORS + 1))
+    fi
 else
-    echo "✗ NVIDIA Container Toolkit 未正确配置"
-    echo "  请参考: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html"
+    echo "✗ nvidia-smi 不可用，无法检查驱动版本"
     ERRORS=$((ERRORS + 1))
 fi
 
