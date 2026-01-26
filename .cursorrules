@@ -1,0 +1,15 @@
+# Git Commit Standard
+Whenever I ask you to write a commit message or commit changes, follow these rules:
+1. Format: `<type>(<scope>): <subject>`
+2. Allowed Types:
+   - feat: A new feature
+   - fix: A bug fix
+   - docs: Documentation only changes
+   - style: Changes that do not affect the meaning of the code
+   - refactor: A code change that neither fixes a bug nor adds a feature
+   - perf: A code change that improves performance
+   - test: Adding missing tests or correcting existing tests
+   - chore: Changes to the build process or auxiliary tools
+3. Scope: Specify the module/component being changed (lowercase).
+4. Language: Use Chinese for the <subject>.
+5. Tone: Use imperative, present tense (e.g., "添加" instead of "添加了").
