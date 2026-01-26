@@ -1,0 +1,20 @@
+[
+  {
+    "instruction": "对比以下两张图，判断图2的摆盘是否符合图1的SOP标准。",
+    "input": "",
+    "output": "符合标准。菜品中心对齐，装饰叶片完整。",
+    "images": ["/data/standard_1.jpg", "/data/real_1.jpg"]
+  },
+  {
+    "instruction": "对比以下两张图，判断图2的摆盘是否符合图1的SOP标准。",
+    "input": "",
+    "output": "不符合标准。菜品位置偏移，缺少装饰叶片。",
+    "images": ["/data/standard_2.jpg", "/data/real_2.jpg"]
+  },
+  {
+    "instruction": "分析以下图片中的摆盘情况，判断是否符合SOP标准。",
+    "input": "请详细说明不符合的地方。",
+    "output": "不符合标准。主要问题：1) 菜品未居中放置；2) 装饰叶片位置不正确；3) 餐具摆放角度偏差5度。",
+    "images": ["/data/check_1.jpg"]
+  }
+]
