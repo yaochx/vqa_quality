@@ -7,7 +7,8 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 CONTAINER_NAME="vqa_finetune"
-IMAGE_NAME="openmmlab/lmdeploy:latest"
+# 使用官方 PyTorch + CUDA 12.x 基础镜像（自带 Python 3.11+，便于安装 LLaMA-Factory）
+IMAGE_NAME="pytorch/pytorch:2.7.0-cuda12.8-cudnn9-devel"
 
 echo "=========================================="
 echo "Docker 环境设置脚本"

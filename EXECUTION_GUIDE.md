@@ -81,7 +81,7 @@ bash scripts/setup_docker.sh
 **注意事项**:
 - 如果容器已存在且正在运行，脚本会提示使用 `docker exec` 进入
 - 容器名称: `vqa_finetune`
-- 镜像: `openmmlab/lmdeploy:latest`
+- 镜像: `pytorch/pytorch:2.7.0-cuda12.8-cudnn9-devel`（官方 PyTorch + CUDA 12.x，Python 3.11+）
 
 **预期输出**: 显示容器启动成功信息，并提供进入容器的命令
 

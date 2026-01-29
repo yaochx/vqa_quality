@@ -4,7 +4,8 @@
 
 # 配置变量
 CONTAINER_NAME="vqa_finetune"
-IMAGE_NAME="openmmlab/lmdeploy:latest"
+# 使用官方 PyTorch + CUDA 12.x 基础镜像（自带 Python 3.11+，便于安装 LLaMA-Factory）
+IMAGE_NAME="pytorch/pytorch:2.7.0-cuda12.8-cudnn9-devel"
 
 # 项目根目录（请根据实际情况修改）
 PROJECT_ROOT="/home/ubuntu/yaocx/vqa_quility"
@@ -20,9 +21,9 @@ PROJECT_ROOT="/home/ubuntu/yaocx/vqa_quility"
 
 docker run --gpus all \
   --shm-size=32g \
+  -v "$PROJECT_ROOT:/workdir" \
   -v "$PROJECT_ROOT/models:/models" \
   -v "$PROJECT_ROOT/data:/data" \
-  -v "$PROJECT_ROOT/workdir:/workdir" \
   -p 23333:23333 \
   -p 8444:8444 \
   --name "$CONTAINER_NAME" \
