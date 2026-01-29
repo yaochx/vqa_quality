@@ -175,9 +175,11 @@ echo "[3/5] 验证 GPU 支持..."
 if $DOCKER_CMD run --rm --gpus all nvidia/cuda:11.8.0-base-ubuntu22.04 nvidia-smi &> /dev/null; then
     echo "✓ GPU 支持正常"
 else
-    echo "⚠ GPU 支持异常，请检查 NVIDIA Container Toolkit"
-    echo "  如果未安装，请参考: docs/DOCKER_INSTALL.md"
-    echo "  继续启动容器（GPU 功能可能不可用）..."
+    echo "✗ GPU 支持异常：当前 Docker 未正确配置 NVIDIA GPU 运行环境"
+    echo "  请确认已完成 NVIDIA Container Toolkit 的安装与配置。"
+    echo "  参考文档: docs/DOCKER_INSTALL.md 中的“安装 NVIDIA Container Toolkit”一节。"
+    echo "  修复后请重新运行: bash scripts/check_environment.sh 和 bash scripts/setup_docker.sh"
+    exit 1
 fi
 
 # 启动容器
