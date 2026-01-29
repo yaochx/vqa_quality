@@ -187,9 +187,9 @@ echo "[4/5] 启动 Docker 容器..."
 echo "容器名称: $CONTAINER_NAME"
 echo "镜像: $IMAGE_NAME"
 echo "挂载点:"
-echo "  - $PROJECT_ROOT/models -> /models"
-echo "  - $PROJECT_ROOT/data -> /data"
-echo "  - $PROJECT_ROOT/workdir -> /workdir"
+echo "  - $PROJECT_ROOT          -> /workdir   (项目根目录)"
+echo "  - $PROJECT_ROOT/models   -> /models    (模型目录，可通过 /workdir/models 访问)"
+echo "  - $PROJECT_ROOT/data     -> /data      (数据目录，可通过 /workdir/data 访问)"
 echo "端口映射:"
 echo "  - 23333:23333 (LMDeploy)"
 echo "  - 8444:8444 (LlamaBoard WebUI)"
@@ -197,9 +197,9 @@ echo ""
 
 $DOCKER_CMD run --gpus all \
   --shm-size=32g \
+  -v "$PROJECT_ROOT:/workdir" \
   -v "$PROJECT_ROOT/models:/models" \
   -v "$PROJECT_ROOT/data:/data" \
-  -v "$PROJECT_ROOT/workdir:/workdir" \
   -p 23333:23333 \
   -p 8444:8444 \
   --name "$CONTAINER_NAME" \
